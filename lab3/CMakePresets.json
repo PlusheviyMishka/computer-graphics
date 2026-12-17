@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "common",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {}
+    },
+    {
+      "name": "debug",
+      "inherits": "common",
+      "binaryDir": "build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release",
+      "inherits": "common",
+      "binaryDir": "build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "msvc-debug",
+      "inherits": "debug",
+      "binaryDir": "build/msvc-debug",
+      "generator": "Visual Studio 17 2022"
+    },
+    {
+      "name": "msvc-release",
+      "inherits": "release",
+      "binaryDir": "build/msvc-release",
+      "generator": "Visual Studio 17 2022"
+    },
+    {
+      "name": "mingw-debug",
+      "inherits": "debug",
+      "binaryDir": "build/mingw-debug",
+      "generator": "MinGW Makefiles"
+    },
+    {
+      "name": "mingw-release",
+      "inherits": "release",
+      "binaryDir": "build/mingw-release",
+      "generator": "MinGW Makefiles"
+    },
+    {
+      "name": "lab3",
+      "inherits": "debug",
+      "binaryDir": "build"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "msvc-debug",
+      "configurePreset": "msvc-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "msvc-release",
+      "configurePreset": "msvc-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "lab3",
+      "configurePreset": "lab3"
+    }
+  ]
+}
